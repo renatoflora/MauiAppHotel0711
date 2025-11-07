@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.HospedagemContratada"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Black}">
+
+    <VerticalStackLayout VerticalOptions="CenterAndExpand">
+
+    <VerticalStackLayout>
+        <Label Text="{Binding QuartoSelecionado.Descricao}"
+           TextColor="{StaticResource White}"
+           FontFamily="Kalam"
+           FontSize="50"
+           HorizontalTextAlignment="Center" />
+
+         <BoxView HeightRequest="2"
+             BackgroundColor="White"
+             HorizontalOptions="FillAndExpand"
+             Margin="0,5,0,10" />
+
+        </VerticalStackLayout>
+
+        <Frame Margin="10">
+            <VerticalStackLayout HorizontalOptions="FillAndExpand" Spacing="20">
+
+                <!-- Menu Adultos e Crianças -->
+                <HorizontalStackLayout HorizontalOptions="CenterAndExpand" Spacing="40">
+
+                    <!-- Adultos -->
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="Adultos:"
+                       FontSize="14"
+                       TextColor="{StaticResource Black}"
+                       HorizontalTextAlignment="Center" />
+
+                        <!-- Linha preta horizontal larga -->
+                        <BoxView HeightRequest="1"
+                         BackgroundColor="Black"
+                         HorizontalOptions="FillAndExpand"
+                         Margin="0,5" />
+
+                        <Label Text="{Binding QntAdultos}"
+                       FontSize="14"
+                       TextColor="{StaticResource Black}"
+                       HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <!-- Crianças -->
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="Crianças:"
+                       FontSize="14"
+                       TextColor="{StaticResource Black}"
+                       HorizontalTextAlignment="Center" />
+
+                        <!-- Linha preta horizontal larga -->
+                        <BoxView HeightRequest="1"
+                         BackgroundColor="Black"
+                         HorizontalOptions="FillAndExpand"
+                         Margin="0,5" />
+
+                        <Label Text="{Binding QntCriancas}"
+                       FontSize="14"
+                       TextColor="{StaticResource Black}"
+                       HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </Frame>
+
+
+        <Frame Margin="10">
+            <Grid ColumnDefinitions="*, *, *"
+                  RowDefinitions="Auto, 2, Auto">
+                
+             <Label Grid.Row="0" Grid.Column="0" Text="Check-in:" />
+             <Label Grid.Row="0" Grid.Column="1" Text="Check-out:" />
+             <Label Grid.Row="0" Grid.Column="2" Text="Estadia:" />
+               
+             <BoxView Grid.Row="1" Grid.ColumnSpan="3"
+                 HeightRequest="1"
+                 BackgroundColor="Black"
+                 HorizontalOptions="FillAndExpand" />
+                
+             <Label Grid.Row="2" Grid.Column="0"
+               FontSize="14" Text="{Binding DataCheckIn, StringFormat='{}{0:dd/MM/yyyy}'}"
+               TextColor="{StaticResource Black}" />
+
+             <Label Grid.Row="2" Grid.Column="1"
+               FontSize="14" Text="{Binding DataCheckOut, StringFormat='{}{0:dd/MM/yyyy}'}"
+               TextColor="{StaticResource Black}" />
+
+            <Label Grid.Row="2" Grid.Column="2"
+               FontSize="14" Text="{Binding Estadia}"
+               TextColor="{StaticResource Black}" />
+               
+            </Grid>
+        </Frame>
+
+        <Frame Margin="10">
+            <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                <Label Text="Valor Total: " FontSize="14" />
+
+                <Label FontSize="14" Text="{Binding ValorTotal, StringFormat='{}{0:c}'}"
+                       TextColor="{StaticResource Black}" />
+            </HorizontalStackLayout>
+        </Frame>
+
+        <Frame WidthRequest="80"
+               HeightRequest="80"
+               CornerRadius="40"
+               BorderColor="White"
+               BackgroundColor="Transparent"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               Padding="0">
+           <Button Text="Voltar"
+               BackgroundColor="Black"
+               TextColor="White"
+               Clicked="Button_Clicked"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand"
+               CornerRadius="40"/>
+        </Frame>
+
+    </VerticalStackLayout>
+</ContentPage>
